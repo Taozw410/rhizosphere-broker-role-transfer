@@ -1,0 +1,7 @@
+{
+  "candidate_count": 18,
+  "projects": 9,
+  "project_estimator_rows": 32,
+  "bootstrap_resamples": 4000,
+  "interpretation": "Descriptive external evaluation of candidates derived from the development corpus; not independent discovery."
+}

@@ -1,0 +1,22 @@
+{
+  "locked_at_utc": "2026-11-04T15:48:09.295970+00:00",
+  "projects": 12,
+  "platform_clusters": 11,
+  "runs": 951,
+  "samples": 927,
+  "crop_project_counts": {
+    "maize": 4,
+    "rice": 4,
+    "wheat": 4
+  },
+  "layout_run_counts": {
+    "paired": 807,
+    "single": 144
+  },
+  "compressed_fastq_bytes": 21797413033,
+  "compressed_fastq_gib": 20.3,
+  "development_corpus_overlap": [],
+  "sample_aggregation": "Biological unit is sample_accession. Multiple runs assigned to one sample_accession are denoised separately and summed by sample after DADA2.",
+  "cluster_rule": "Conservative pre-outcome grouping by centre and trial programme; PRJNA1095845 and PRJNA1082480 share XC_NWAF_WHEAT.",
+  "locked_before_external_roles": true
+}

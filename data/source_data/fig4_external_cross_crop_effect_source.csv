@@ -1,0 +1,13 @@
+cohort_estimand,group_type,estimator,role,n_pairs,estimate,estimate_partial,ci_low,ci_high,ci_source
+external_cross_crop,external_cross_crop,glasso_wi,degree,12,0.0661377011617693,0.0296556704156456,-0.0593705940808399,0.2328136605394601,routeC_role_transfer_summary.csv
+external_cross_crop,external_cross_crop,glasso_wi,eigenvector,12,0.0123050449227308,-0.0047181663132027,-0.1402626017375099,0.1621224779242603,routeC_role_transfer_summary.csv
+external_cross_crop,external_cross_crop,glasso_wi,betweenness,12,0.0308093437466913,0.0029305916442666,-0.2369368015609632,0.2998053265339556,routeC_role_transfer_summary.csv
+external_cross_crop,external_cross_crop,mb_adj,degree,17,0.0073168331317154,0.0280001252212868,-0.0825405069944965,0.1039037774652374,routeC_role_transfer_summary.csv
+external_cross_crop,external_cross_crop,mb_adj,eigenvector,17,0.0227028552867819,0.0325323122848921,-0.0443537297924712,0.0880811419353193,routeC_role_transfer_summary.csv
+external_cross_crop,external_cross_crop,mb_adj,betweenness,17,-0.0303319325514833,-0.0254490312276187,-0.1450095586993768,0.077995580493027,routeC_role_transfer_summary.csv
+external_cross_crop,external_cross_crop,sparcc,degree,23,0.1149194018739657,0.0135645144068369,0.030475210956902,0.1948473597364089,routeC_role_transfer_summary.csv
+external_cross_crop,external_cross_crop,sparcc,eigenvector,23,0.0484014917672,0.0439193239521092,-0.0914628875812353,0.1465847848879999,routeC_role_transfer_summary.csv
+external_cross_crop,external_cross_crop,sparcc,betweenness,23,0.0070513156258535,0.0065557218351694,-0.15212047911951,0.1177867002752161,routeC_role_transfer_summary.csv
+external_cross_crop,external_cross_crop,spearman_clr,degree,22,0.0754783418435559,0.0707380131185499,-0.0359065623440398,0.1952524012816399,routeC_role_transfer_summary.csv
+external_cross_crop,external_cross_crop,spearman_clr,eigenvector,22,0.0324937814200556,0.0192983959338212,-0.071170391974079,0.1459909513572716,routeC_role_transfer_summary.csv
+external_cross_crop,external_cross_crop,spearman_clr,betweenness,22,0.0211992656667748,-0.0063769781772881,-0.0721144229187115,0.1129138011365053,routeC_role_transfer_summary.csv

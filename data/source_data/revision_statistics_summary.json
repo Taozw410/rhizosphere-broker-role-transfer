@@ -1,0 +1,12 @@
+{
+  "sesoi_rho": 0.1,
+  "bootstrap_resamples": 4000,
+  "equivalence_rule": "TOST-style equivalence declared only when the 90% project-block bootstrap interval lies entirely inside [-0.10, 0.10].",
+  "precision_rule": "Approximate 80% power to detect a nonzero mean rho = 2.8 * project-block bootstrap SD.",
+  "files": {
+    "equivalence_precision": "equivalence_precision_all.csv",
+    "common_taxa": "common_taxa_distribution.csv",
+    "jaccard_null": "top20_jaccard_null.csv",
+    "permutation_resolution": "permutation_resolution.csv"
+  }
+}

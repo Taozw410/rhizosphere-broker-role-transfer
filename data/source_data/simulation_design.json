@@ -1,0 +1,61 @@
+{
+  "scenarios": {
+    "empirical_q25": {
+      "n_nodes": 115,
+      "samples": 20,
+      "project_sd": 0.4,
+      "edge_probability": 0.043859649122807015
+    },
+    "empirical_median": {
+      "n_nodes": 145,
+      "samples": 27,
+      "project_sd": 0.4,
+      "edge_probability": 0.034722222222222224
+    },
+    "empirical_q75": {
+      "n_nodes": 223,
+      "samples": 30,
+      "project_sd": 0.4,
+      "edge_probability": 0.02252252252252252
+    },
+    "empirical_q95": {
+      "n_nodes": 338,
+      "samples": 30,
+      "project_sd": 0.4,
+      "edge_probability": 0.01483679525222552
+    }
+  },
+  "graphs_per_scenario": 1,
+  "studies_per_graph": 6,
+  "methods": [
+    "clr_spearman",
+    "sparcc_like",
+    "mb_like",
+    "graphical_lasso"
+  ],
+  "empirical_source": "development network manifest",
+  "empirical_n_samples": {
+    "count": 43.0,
+    "mean": 25.0,
+    "std": 5.7,
+    "min": 10.0,
+    "5%": 17.1,
+    "25%": 19.5,
+    "50%": 27.0,
+    "75%": 30.0,
+    "95%": 30.0,
+    "max": 35.0
+  },
+  "empirical_n_nodes": {
+    "count": 43.0,
+    "mean": 168.7,
+    "std": 88.0,
+    "min": 37.0,
+    "5%": 48.8,
+    "25%": 115.0,
+    "50%": 145.0,
+    "75%": 223.0,
+    "95%": 338.2,
+    "max": 370.0
+  }
+}

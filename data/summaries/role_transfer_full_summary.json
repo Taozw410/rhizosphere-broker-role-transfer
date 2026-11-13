@@ -1,0 +1,110 @@
+{
+  "data": {
+    "studies": 43,
+    "taxa": 1068,
+    "role_rows": 21113,
+    "pairs_by_estimator_class": {
+      "glasso_wi:cross_crop": 63,
+      "glasso_wi:same_crop": 33,
+      "glasso_wi:same_platform": 3,
+      "mb_adj:cross_crop": 325,
+      "mb_adj:same_crop": 163,
+      "mb_adj:same_platform": 5,
+      "sparcc:cross_crop": 486,
+      "sparcc:same_crop": 233,
+      "sparcc:same_platform": 6,
+      "spearman_clr:cross_crop": 485,
+      "spearman_clr:same_crop": 235,
+      "spearman_clr:same_platform": 6
+    }
+  },
+  "class_tests": {
+    "glasso_wi:degree": {
+      "same_platform_mean": 0.3629747614823386,
+      "same_crop_mean": 0.02249259825619016,
+      "cross_crop_mean": 0.05706613682202319,
+      "same_platform_vs_same_crop_p": 9.999000099990002e-05,
+      "same_crop_minus_cross_crop": -0.034573538565833034
+    },
+    "glasso_wi:eigenvector": {
+      "same_platform_mean": -0.026626231167524068,
+      "same_crop_mean": 0.0005061927622964175,
+      "cross_crop_mean": -2.8432690248323418e-05,
+      "same_platform_vs_same_crop_p": 0.5860413958604139,
+      "same_crop_minus_cross_crop": 0.000534625452544741
+    },
+    "glasso_wi:betweenness": {
+      "same_platform_mean": 0.2027196022573671,
+      "same_crop_mean": 0.050743447667924255,
+      "cross_crop_mean": -0.005000320838761311,
+      "same_platform_vs_same_crop_p": 0.032296770322967704,
+      "same_crop_minus_cross_crop": 0.05574376850668557
+    },
+    "mb_adj:degree": {
+      "same_platform_mean": 0.24762575316451446,
+      "same_crop_mean": 0.044171231728949864,
+      "cross_crop_mean": 0.039554782234987505,
+      "same_platform_vs_same_crop_p": 0.0005999400059994001,
+      "same_crop_minus_cross_crop": 0.004616449493962359
+    },
+    "mb_adj:eigenvector": {
+      "same_platform_mean": -0.0004271078771065584,
+      "same_crop_mean": 0.014617478780491454,
+      "cross_crop_mean": 0.010159620004229094,
+      "same_platform_vs_same_crop_p": 0.6020397960203979,
+      "same_crop_minus_cross_crop": 0.00445785877626236
+    },
+    "mb_adj:betweenness": {
+      "same_platform_mean": -0.04339575255230878,
+      "same_crop_mean": 0.012117878908148189,
+      "cross_crop_mean": 0.0014219825860357946,
+      "same_platform_vs_same_crop_p": 0.7981201879812019,
+      "same_crop_minus_cross_crop": 0.010695896322112394
+    },
+    "sparcc:degree": {
+      "same_platform_mean": 0.3413883095504742,
+      "same_crop_mean": 0.05789256370094883,
+      "cross_crop_mean": 0.04593919369471917,
+      "same_platform_vs_same_crop_p": 9.999000099990002e-05,
+      "same_crop_minus_cross_crop": 0.01195337000622966
+    },
+    "sparcc:eigenvector": {
+      "same_platform_mean": 0.08247502291653584,
+      "same_crop_mean": 0.015766080364772055,
+      "cross_crop_mean": -0.004694837384711766,
+      "same_platform_vs_same_crop_p": 0.16368363163683633,
+      "same_crop_minus_cross_crop": 0.02046091774948382
+    },
+    "sparcc:betweenness": {
+      "same_platform_mean": 0.05415948773824538,
+      "same_crop_mean": 0.010965992977261437,
+      "cross_crop_mean": 0.012286294917500735,
+      "same_platform_vs_same_crop_p": 0.2348765123487651,
+      "same_crop_minus_cross_crop": -0.0013203019402392973
+    },
+    "spearman_clr:degree": {
+      "same_platform_mean": 0.25733762985815606,
+      "same_crop_mean": 0.045464468812972586,
+      "cross_crop_mean": 0.01710200760748313,
+      "same_platform_vs_same_crop_p": 9.999000099990002e-05,
+      "same_crop_minus_cross_crop": 0.028362461205489457
+    },
+    "spearman_clr:eigenvector": {
+      "same_platform_mean": 0.15776324457755783,
+      "same_crop_mean": -0.0033964998340793016,
+      "cross_crop_mean": -0.004032638262552436,
+      "same_platform_vs_same_crop_p": 0.0065993400659934,
+      "same_crop_minus_cross_crop": 0.0006361384284731346
+    },
+    "spearman_clr:betweenness": {
+      "same_platform_mean": 0.1332625446643032,
+      "same_crop_mean": 0.009315717020618975,
+      "cross_crop_mean": -0.0013998921742454365,
+      "same_platform_vs_same_crop_p": 0.026297370262973702,
+      "same_crop_minus_cross_crop": 0.01071560919486441
+    }
+  },
+  "overall_mediation": {
+    "composition_vs_betweenness_rho": -0.017485770003121973
+  }
+}

@@ -1,0 +1,17 @@
+cohort,stage,count,label
+development,selected,45,Selected development projects
+development,eligible_networks,43,Eligible development networks
+development,platform_clusters,37,Represented platform clusters
+external,locked_projects,12,Pre-locked external projects
+external,locked_clusters,11,Pre-locked platform clusters
+external,marker_excluded,2,Excluded before DADA2
+external,marker_excluded_samples,95,Samples in excluded ITS studies
+external,dada2_completed,10,Completed DADA2
+external,samples_before_taxonomy_gate,832,Samples before taxonomy gate
+external,taxonomy_excluded,1,Excluded at genus gate
+external,eligible_networks,9,Eligible external networks
+external,platform_clusters,8,Represented external clusters
+external,feature_samples,495,Feature-matrix samples
+external,network_samples,447,Network-eligible samples
+external,role_rows,5593,Study-estimator-role rows
+external,pair_rows,1083,Study-pair transfer rows

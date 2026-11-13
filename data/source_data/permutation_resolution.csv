@@ -1,0 +1,13 @@
+estimator,role,p_one_sided,n_permutations,minimum_attainable_p
+glasso_wi,betweenness,0.5384615384615384,25,0.038461538461538464
+glasso_wi,degree,0.15,19,0.05
+glasso_wi,eigenvector,0.4444444444444444,26,0.037037037037037035
+mb_adj,betweenness,0.7525252525252525,197,0.005050505050505051
+mb_adj,degree,0.03571428571428571,195,0.00510204081632653
+mb_adj,eigenvector,0.5897435897435898,194,0.005128205128205128
+sparcc,betweenness,0.435,199,0.005
+sparcc,degree,0.005,199,0.005
+sparcc,eigenvector,0.245,199,0.005
+spearman_clr,betweenness,0.05,199,0.005
+spearman_clr,degree,0.01,199,0.005
+spearman_clr,eigenvector,0.04,199,0.005
