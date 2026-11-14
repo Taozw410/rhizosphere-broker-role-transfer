@@ -809,6 +809,8 @@ MDE is the approximate absolute mean correlation detectable with 80% power.
 
 ### Figure 1
 
+[[FIGURE:1]]
+
 **Cohort lock, quality gates and network-role design.** Public rhizosphere 16S
 studies were reprocessed independently. The development corpus contained 45
 selected studies, of which 43 yielded eligible networks across 37 platform
@@ -822,7 +824,10 @@ yielded external networks. Degree, eigenvector centrality and betweenness were
 computed for each study-estimator network. Validation used studies or platform
 clusters as the independent unit and never used a random sample split.
 
+[[PAGEBREAK]]
 ### Figure 2
+
+[[FIGURE:2]]
 
 **Cross-study transfer of taxon-level network roles.** Panels show
 estimator-specific group means for degree, eigenvector centrality and
@@ -834,7 +839,10 @@ Figure 3 and the source data. Same-platform development degree shows a positive
 shift, whereas betweenness transfer outside same-platform pairs is centred near
 zero.
 
+[[PAGEBREAK]]
 ### Figure 3
+
+[[FIGURE:3]]
 
 **External cross-crop effects by estimator and composition adjustment.**
 Filled symbols and horizontal lines show raw means and 95% study-block

@@ -172,6 +172,20 @@ def transform_manuscript(source_text: str) -> tuple[str, int, int]:
     collected["Funding"] = FUNDING_STATEMENT
     collected["Generative AI use"] = AI_STATEMENT
     collected["Data Availability Statement"] = f"""Raw sequencing reads remain available from the original public repositories under the accessions listed in Appendix A1 and A2. The development corpus comprised 43 network-eligible maize, rice and wheat rhizosphere studies. The external cohort comprises PRJDB13616, PRJDB19884, PRJEB104640, PRJEB76879, PRJNA1044052, PRJNA1062967, PRJNA1082480, PRJNA1089842 and PRJNA1095845. PRJNA1005591 and PRJNA1015669 were excluded at the marker screen, and PRJEB98904 was excluded at the post-taxonomy genus-assignment gate. No new sequence data were generated in this study. Derived feature matrices, role matrices, pair-level transfer estimates, study-block bootstrap outputs, simulation outputs and figure source data are supplied with the submission as source-data files. Custom analysis code is supplied in the source-code archive. The project repository is {DATA_REPOSITORY_URL}. {DATA_REPOSITORY_ACCESS}"""
+    figure_legends = collected["Figure Legends"]
+    for number in (1, 2, 3):
+        if number > 1:
+            figure_legends = figure_legends.replace(
+                f"### Figure {number}",
+                f"[[PAGEBREAK]]\n### Figure {number}",
+                1,
+            )
+        figure_legends = figure_legends.replace(
+            f"### Figure {number}",
+            f"### Figure {number}\n\n[[FIGURE:{number}]]",
+            1,
+        )
+    collected["Figure Legends"] = figure_legends
 
     order = [
         "Abstract",
@@ -650,6 +664,7 @@ def render_markdown(
     *,
     page_breaks: bool,
     table_font_size: float = 9,
+    embedded_figures: dict[int, Path] | None = None,
 ) -> None:
     lines = markdown.splitlines()
     index = 0
@@ -657,6 +672,26 @@ def render_markdown(
     while index < len(lines):
         stripped = lines[index].strip()
         if not stripped:
+            index += 1
+            continue
+        if stripped == "[[PAGEBREAK]]":
+            document.add_page_break()
+            index += 1
+            continue
+        figure_marker = re.fullmatch(r"\[\[FIGURE:(\d+)\]\]", stripped)
+        if figure_marker:
+            if not embedded_figures:
+                raise RuntimeError("Figure marker found without embedded figure paths")
+            number = int(figure_marker.group(1))
+            figure_path = embedded_figures.get(number)
+            if figure_path is None or not figure_path.exists():
+                raise FileNotFoundError(figure_path)
+            paragraph = document.add_paragraph()
+            paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            paragraph.paragraph_format.space_before = Pt(8)
+            paragraph.paragraph_format.space_after = Pt(8)
+            paragraph.paragraph_format.keep_with_next = True
+            paragraph.add_run().add_picture(str(figure_path), width=Inches(6.5))
             index += 1
             continue
         if stripped.startswith("|") and index + 1 < len(lines) and is_separator(lines[index + 1]):
@@ -727,6 +762,11 @@ def write_docx(markdown: str, output: Path, *, title: str, spacing: float, page_
         markdown,
         page_breaks=page_breaks,
         table_font_size=table_font_size,
+        embedded_figures=(
+            {number: FIGURES / f"Figure{number}.png" for number in (1, 2, 3)}
+            if output.name == "Manuscript_EM.docx"
+            else None
+        ),
     )
     if line_numbers:
         for section in document.sections:
@@ -902,12 +942,12 @@ The original public sequence read accessions are listed in Appendix A1 and A2. P
     write_text(
         PACKAGE / "SUBMISSION_FILES.csv",
         "Upload order,File,Designation\n"
-        "1,01_Manuscript/Manuscript_EM.docx,Main document\n"
+        "1,01_Manuscript/Manuscript_EM.docx,Main document with embedded Tables 1-5 and Figures 1-3\n"
         "2,02_Title_Page/Title_Page_EM.docx,Title page\n"
         "3,03_Cover_Letter/Cover_Letter_EM.docx,Cover letter\n"
-        "4,03_Figures/Figure1.tiff,Figure 1\n"
-        "5,03_Figures/Figure2.tiff,Figure 2\n"
-        "6,03_Figures/Figure3.tiff,Figure 3\n"
+        "4,03_Figures/Figure1.tiff,Optional high-resolution Figure 1\n"
+        "5,03_Figures/Figure2.tiff,Optional high-resolution Figure 2\n"
+        "6,03_Figures/Figure3.tiff,Optional high-resolution Figure 3\n"
         "7,03_Graphical_Abstract/Graphical_Abstract_50x60mm_600dpi.tiff,Graphical abstract image\n"
         "8,03_Graphical_Abstract/Graphical_Abstract_Text_EM.docx,Graphical abstract text\n"
         "9,05_Appendix/Appendix_EM.docx,Appendix\n"
@@ -926,7 +966,7 @@ This folder contains the journal-formatted manuscript and all supporting files f
 
 ## Upload files
 
-- 01_Manuscript/Manuscript_EM.docx: main manuscript with line numbers, page numbers, five tables and three figure legends.
+- 01_Manuscript/Manuscript_EM.docx: complete main manuscript with line numbers, page numbers, five tables and Figures 1-3 embedded before their legends.
 - 02_Title_Page/Title_Page_EM.docx: title page template with running title and all journal-required declarations.
 - 03_Cover_Letter/Cover_Letter_EM.docx: cover letter addressing the six confirmations specified by the journal.
 - 03_Figures: Figure 1-3 in TIFF, PDF, SVG and PNG.
@@ -965,7 +1005,7 @@ def write_revision_note() -> None:
 | 摘要 | 由 299 词压缩至 200 词，同时保留设计、关键效应、边界和结论 |
 | 章节 | Results 前置，Methods 改名为 Experimental Procedures，Conclusion 改为 Conclusions，Figures 改为 Figure Legends |
 | 声明顺序 | Acknowledgments、Data Availability、Conflict of Interest、Author Contributions、Funding、Ethics、Generative AI 置于 References 之前 |
-| 表格和图注 | 5 个表格与 3 个图注保留，Reference 后按 Tables、Figure Legends 排列 |
+| 图和表 | 5 个表格保留在主稿内；3 张主图嵌入 Figure Legends 部分，按图题、图件、图注排列，每张图独立起页 |
 | 题名页 | 回填作者、单位、邮箱、通信作者、ORCID、CRediT、数据可用性、资助、利益冲突和 AI 使用声明 |
 | Cover letter | 按指南写入标题、研究推进、原创性、全体作者批准、伦理合规和发表同意 |
 | Graphical abstract | 新增 43 词、3 句的文字稿及 50 x 60 mm、600-dpi TIFF |

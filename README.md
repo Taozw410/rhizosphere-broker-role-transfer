@@ -10,7 +10,7 @@ Degree rank contains a weak, composition-linked within-platform signal. Betweenn
 
 ## Repository layout
 
-- `manuscript/`: Environmental Microbiology manuscript source and rendered DOCX.
+- `manuscript/`: Environmental Microbiology manuscript source and a complete rendered DOCX containing Tables 1-5 and Figures 1-3.
 - `scripts/`: network construction, role calculation, transfer analysis, sensitivity, simulation and figure-generation code.
 - `data/source_data/`: processed source data for manuscript tables and figures.
 - `data/cohort/`: frozen external-cohort records and project disposition.

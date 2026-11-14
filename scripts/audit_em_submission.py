@@ -112,6 +112,7 @@ def inspect_docx(path: Path, require_line_numbers: bool) -> dict[str, object]:
         "creator": "" if creator is None else (creator.text or ""),
         "last_modified_by": "" if modified is None else (modified.text or ""),
         "tables": len(document.tables),
+        "inline_shapes": len(document.inline_shapes),
         "paragraphs": len(document.paragraphs),
         "headings": [
             paragraph.text.strip()
@@ -339,6 +340,8 @@ def main() -> None:
         checks["errors"].append("Appendix line numbering missing")
     if docx_checks["manuscript"]["tables"] != 5:
         checks["errors"].append("Manuscript does not contain five tables")
+    if docx_checks["manuscript"]["inline_shapes"] != 3:
+        checks["errors"].append("Manuscript does not contain three embedded figures")
 
     checks["authorship_and_declarations"] = {
         "authors": ["ZiWei Tao", "Jian Xie", "Fan Yang"],
@@ -439,12 +442,12 @@ Graphical Abstract 图像为 {ga_pixels[0]} x {ga_pixels[1]} px、{ga_dpi[0]} dp
 - Running title 共 {checks['running_title_characters']} 字符。
 - 关键词 {checks['keywords_count']} 个。
 - 章节结构按 EM Research Article 与 free-format 指南重排。
-- 3 个图注、5 个表格和 Appendix A1-A6 齐全。
+- 3 张主图、3 个图注、5 个表格和 Appendix A1-A6 齐全；主图已嵌入主稿。
 - Graphical abstract 约 {ga['summary_words']} 词、{ga['summary_sentences']} 句，图像 {ga['tiff_physical_mm'][0]} x {ga['tiff_physical_mm'][1]} mm、{ga['tiff_dpi'][0]} dpi。
 - 作者、单位、邮箱、ORCID、CRediT、资助、利益冲突和 AI 声明已回填。
 - 稿件、题名页和 cover letter 已回填代码仓库 https://github.com/Taozw410/rhizosphere-broker-role-transfer，并说明审稿期私有访问安排。
 - 题名页、cover letter 和 Graphical Abstract 中无待填写占位符。
-- 所有 DOCX 均无批注、修订痕迹、非空作者元数据；行号和 PAGE 域通过结构检查。
+- 主稿包含 {docx_checks['manuscript']['inline_shapes']} 个嵌入图件和 {docx_checks['manuscript']['tables']} 个表格；所有 DOCX 均无批注、修订痕迹、非空作者元数据。
 - 根目录提供逐文件字节数和 SHA-256 清单。
 
 ## 投稿系统操作
