@@ -43,6 +43,15 @@ The compact, processed tables needed to verify the manuscript summaries are in `
 
 Several scripts reflect the archived working paths used during analysis. Relocate inputs or adjust paths through the corresponding project root before rerunning.
 
+## Submission package generation
+
+The World Journal of Microbiology and Biotechnology package can be reconstructed and checked with:
+
+- `python scripts/build_wjmb_submission_docx.py`
+- `python scripts/audit_wjmb_submission.py --visual-verified`
+
+The builder expects the parent project-level manuscript, figure, data and code directories. The audit additionally expects the rendered PDF page set used for visual QA. These paths are explicitly defined near the top of each script and should be relocated before use in another checkout.
+
 ## Integrity
 
 Use the file hashes in the manuscript submission package for the exact files associated with the submitted version. The GitHub repository is version-controlled so updates after submission remain visible in Git history.

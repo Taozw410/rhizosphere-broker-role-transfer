@@ -18,6 +18,13 @@ Degree rank contains a weak, composition-linked within-platform signal. Betweenn
 - `figures/`: vector and publication previews of Figures 1-3.
 - `environment/`: software and reproducibility environment notes.
 
+## Submission package tooling
+
+- `scripts/build_wjmb_submission_docx.py`: rebuilds the World Journal of Microbiology and Biotechnology package from the project-level manuscript source and validated analysis outputs.
+- `scripts/audit_wjmb_submission.py`: checks the WJMB manuscript structure, abstract and keyword limits, Results/Discussion separation, AI disclosure placement, A4 and text-width settings, figure/table references, image resolution, package hygiene and file hashes.
+
+These packaging scripts are included for provenance. They expect the parent research project's manuscript, figure and processed-data directories and may require path relocation when run outside the archived workspace.
+
 ## Data boundary
 
 Raw FASTQ files and large per-study network caches are not redistributed here. Public sequence accessions are listed in the manuscript Appendix. Only processed data needed to verify the reported summaries and figures are included.
